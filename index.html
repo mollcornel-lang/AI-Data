@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Assisted S/4HANA BP Migration Showcase</title>
+<style>
+:root{--navy:#153a5b;--blue:#2f5597;--light:#edf4fa;--cyan:#dff3f7;--gold:#f4b183;--text:#263238;--muted:#607d8b;--white:#fff;--green:#2e7d32}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Segoe UI,Aptos,Arial,sans-serif;color:var(--text);background:#f6f8fa;line-height:1.55}
+header{background:linear-gradient(120deg,#153a5b,#2f5597);color:white;padding:42px 32px 36px}
+header h1{font-size:clamp(28px,4vw,48px);margin:0 0 8px;line-height:1.1}header p{margin:5px 0;color:#dceaf4}
+.badge{display:inline-block;background:#dff3f7;color:#153a5b;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700;margin:4px 5px 4px 0}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1450px;margin:auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid #d8e1e8;padding:18px}
+nav h2{font-size:15px;color:var(--navy);margin:8px 10px}nav a{display:block;padding:7px 10px;color:#38556d;text-decoration:none;border-radius:6px;font-size:14px}nav a:hover,nav a.active{background:var(--light);color:var(--blue);font-weight:700}
+main{padding:32px 45px 80px;max-width:1050px}
+section{background:#fff;border-radius:12px;padding:28px;margin-bottom:24px;box-shadow:0 2px 10px rgba(21,58,91,.07)}
+h2{color:var(--navy);font-size:28px;margin-top:0;border-bottom:2px solid #dceaf4;padding-bottom:8px}h3{color:var(--blue);font-size:20px;margin-top:26px}
+h4{color:#38556d;margin-bottom:6px}.lead{font-size:18px;color:#38556d}.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{border:1px solid #dce5ec;border-radius:9px;padding:16px;background:#fbfdff}.card strong{color:var(--navy)}
+.callout{border-left:5px solid var(--blue);background:var(--light);padding:15px 18px;margin:15px 0;border-radius:7px}.warning{border-left-color:#d97706;background:#fff7ed}.success{border-left-color:var(--green);background:#eef8ef}
+.speech{font-size:17px;color:#153a5b;font-weight:600;background:#edf4fa;padding:15px;border-radius:8px}
+ol.steps{counter-reset:item;padding-left:0}ol.steps li{counter-increment:item;list-style:none;margin:12px 0;padding:12px 12px 12px 48px;border:1px solid #dce5ec;border-radius:8px;position:relative}ol.steps li:before{content:counter(item);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:white;text-align:center;line-height:26px;font-weight:700}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}th,td{border:1px solid #dce5ec;padding:9px;text-align:left;vertical-align:top}th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:#f7fafc}
+.cmd{position:relative;background:#18212b;color:#edf2f7;border-radius:8px;padding:14px 52px 14px 14px;margin:12px 0;overflow:auto;font-family:Consolas,monospace;font-size:13px;white-space:pre-wrap}.copy{position:absolute;right:8px;top:8px;border:0;border-radius:5px;background:#2f5597;color:white;padding:5px 9px;cursor:pointer}.copy:hover{background:#4b70b9}
+.query{background:#f7f9fb;border:1px solid #dce5ec;border-radius:8px;padding:12px;margin:10px 0;font-family:Consolas,monospace;font-size:12px;white-space:pre-wrap;position:relative}.query button{position:absolute;right:6px;top:6px}
+.qa{border:1px solid #dce5ec;border-radius:8px;margin:10px 0}.qa summary{cursor:pointer;padding:12px;font-weight:700;color:var(--navy)}.qa div{padding:0 14px 14px}
+.toc a{display:inline-block;margin:4px 8px 4px 0;padding:5px 9px;background:var(--light);border-radius:15px;color:var(--blue);text-decoration:none;font-size:13px}
+.search{width:100%;padding:10px;border:1px solid #cbd8e2;border-radius:7px;margin:8px 0 14px}.print{position:fixed;right:18px;bottom:18px;border:0;border-radius:24px;background:var(--navy);color:white;padding:10px 16px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+footer{text-align:center;color:var(--muted);padding:25px}.hidden{display:none}
+@media(max-width:900px){.layout{display:block}nav{position:relative;height:auto;border-right:0;border-bottom:1px solid #d8e1e8}main{padding:22px 16px}.toc a{display:block}.print{display:none}}
+@media print{nav,.print,.copy,.search{display:none}.layout{display:block}main{padding:0;max-width:none}section{box-shadow:none;border:1px solid #ccc;break-inside:auto}.cmd,.query{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">PORTFOLIO PROJECT</span><span class="badge">PYTHON + SQL SERVER</span><span class="badge">AI GOVERNANCE</span>
+<h1>AI-Assisted S/4HANA Business Partner Migration</h1>
+<p>Interview showcase and navigation guide</p>
+<p>Source: BARAKA.dbo.SARS_EMPLOYER · Portfolio: BARAKA_BP_PORTFOLIO · Server: localhost</p>
+</header>
+<div class="layout">
+<nav>
+<h2>Navigate</h2>
+<input class="search" id="search" placeholder="Search this showcase…">
+<a href="#start">Start here</a><a href="#flow">Live interview flow</a><a href="#sequence">Exact sequence</a>
+<a href="#speech">Interview speech</a><a href="#architecture">Architecture</a><a href="#commands">Commands</a>
+<a href="#queries">SSMS queries</a><a href="#qa">Q&A</a><a href="#cv">CV wording</a>
+<a href="#trouble">Troubleshooting</a><a href="#close">Final close</a>
+</nav>
+<main>
+<section id="start">
+<h2>Start here</h2>
+<p class="lead">Use this page as your interview navigation guide. Open it in a browser, keep it beside SSMS, and jump to any section.</p>
+<div class="callout warning"><strong>Important:</strong> This is a portfolio project, not live S/4HANA project experience. Use “SAP-like model”, “synthetic/masked data”, “portfolio project” and “human-approved mapping”. Never claim live S/4HANA or real sensitive data use.</div>
+<div class="grid">
+<div class="card"><strong>Project</strong><br>AI-assisted S/4HANA Business Partner Migration Decision Copilot</div>
+<div class="card"><strong>Source</strong><br>BARAKA.dbo.SARS_EMPLOYER — employer/PAYE data</div>
+<div class="card"><strong>Portfolio database</strong><br>BARAKA_BP_PORTFOLIO — separate local database</div>
+<div class="card"><strong>Current demo</strong><br>1,000 synthetic + 10,000 masked rows</div>
+<div class="card"><strong>BP result</strong><br>11,000 organization BPs</div>
+<div class="card"><strong>Identification result</strong><br>33,000 records — 11,000 per ID type</div>
+</div>
+<h3>30-second opening</h3>
+<div class="speech">“I built a portfolio project called an AI-assisted S/4HANA Business Partner Migration Decision Copilot. It uses synthetic and masked local data to demonstrate how AI can assist mapping and data quality without replacing human approval or SAP governance.”</div>
+<h3>Strongest interview sentence</h3>
+<div class="callout success"><strong>“I did not simply load employer records into a Business Partner table. I classified the source, protected sensitive values, created a SAP-like BP model, preserved audit evidence, and left customer/vendor role assignment to a governed human decision.”</strong></div>
+</section>
+
+<section id="flow">
+<h2>Live interview flow</h2>
+<h3>5-minute flow</h3>
+<ol class="steps">
+<li>Position the project as a portfolio project.</li><li>Explain SARS_EMPLOYER is employer/PAYE data.</li><li>Explain it is not automatically customer or vendor data.</li><li>Show the separate portfolio database.</li><li>Run demo counts: 11,000 BP headers and 33,000 IDs.</li><li>Show masked source values.</li><li>Show PAYERFERENCE, IDNUMBER and COMPANYREGNO.</li><li>Show validation: zero basic failures.</li><li>Explain human approval and AI audit.</li><li>Close with real LLM, answer-key accuracy and dashboard next phase.</li>
+</ol>
+<h3>15-minute flow</h3>
+<ol class="steps">
+<li>Open BARAKA and show source schema/count.</li><li>Explain source classification and role decision.</li><li>Show separate portfolio database.</li><li>Run 012_demo_counts.sql.</li><li>Show synthetic versus masked rows.</li><li>Show clean staging.</li><li>Show BP header/name/identification model.</li><li>Show one BP with three IDs.</li><li>Show reconciliation report.</li><li>Show AI proposal/human approval tables.</li><li>Explain privacy and governance.</li><li>Explain limitations and next improvements.</li>
+</ol>
+</section>
+
+<section id="sequence">
+<h2>Exact live sequence</h2>
+<h3>1 — Open the source database</h3>
+<p>In SSMS, connect to localhost. Expand Databases → BARAKA → Tables → dbo.SARS_EMPLOYER.</p>
+<p>Safe schema/count query:</p>
+<div class="query">SELECT COUNT(*) AS ROW_COUNT,<br>COUNT(DISTINCT PAYEREFERENCE) AS DISTINCT_PAYE,<br>COUNT(DISTINCT IDNUMBER) AS DISTINCT_ID,<br>COUNT(DISTINCT COMPANYREGNO) AS DISTINCT_REGNO<br>FROM BARAKA.dbo.SARS_EMPLOYER;<button class="copy" onclick="copy(this)">Copy</button></div>
+<p>Expected approximately: 1,230,513 rows; 1,230,513 distinct PAYE; 160,246 distinct ID; 878,503 distinct company registrations.</p>
+<h3>2 — Explain source classification</h3>
+<div class="speech">“SARS_EMPLOYER is employer/PAYE data. It is organization-oriented, but it is not automatically customer or vendor master data. A customer/vendor role must be determined by business use. In this project I created organization BPs and intentionally left customer/vendor role assignment for human decision.”</div>
+<h3>3 — Open portfolio database</h3>
+<p>Expand BARAKA_BP_PORTFOLIO. Explain this database is separate and the original BARAKA database was not modified.</p>
+<h3>4 — Run demo counts</h3>
+<div class="cmd">C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\SQLCMD.EXE -S localhost -E -b -W -i "C:\Users\Corne\Migration BPs S4HANA\SQL\012_demo_counts.sql"<button class="copy" onclick="copy(this)">Copy</button></div>
+<table><tr><th>Metric</th><th>Expected</th></tr><tr><td>SYNTHETIC_ROWS</td><td>1,000</td></tr><tr><td>MASKED_SOURCE_ROWS</td><td>10,000</td></tr><tr><td>CLEAN_ROWS</td><td>11,000</td></tr><tr><td>BP_HEADERS</td><td>11,000</td></tr><tr><td>BP_IDENTIFICATIONS</td><td>33,000</td></tr><tr><td>PAYERFERENCE_IDS</td><td>11,000</td></tr><tr><td>IDNUMBER_IDS</td><td>11,000</td></tr><tr><td>COMPANYREGNO_IDS</td><td>11,000</td></tr><tr><td>MISSING_PRIMARY_PAYE</td><td>0</td></tr></table>
+<h3>5 — Show masked source</h3>
+<div class="query">SELECT TOP (5) DATA_ORIGIN,SOURCE_KEY,PAYEREFERENCE,<br>IDNUMBER,COMPANYREGNO,TRADENAME<br>FROM BARAKA_BP_PORTFOLIO.dbo.STG_SARS_EMPLOYER<br>WHERE DATA_ORIGIN='MASKED_SOURCE'<br>ORDER BY SOURCE_ROW_ID;<button class="copy" onclick="copy(this)">Copy</button></div>
+<p>Point out MASK-PAYE-, MASK-ID- and MASK-REG- prefixes.</p>
+<h3>6 — Show clean staging</h3>
+<div class="query">SELECT TOP (10) SOURCE_ROW_ID,SOURCE_KEY,PAYEREFERENCE_CLEAN,<br>TRADE_NAME_CLEAN,IDNUMBER_CLEAN,COMPANYREGNO_CLEAN,<br>PAYE_VALIDATION,ID_VALIDATION,REGNO_VALIDATION,DQ_STATUS<br>FROM BARAKA_BP_PORTFOLIO.dbo.STG_SARS_EMPLOYER_CLEAN<br>ORDER BY SOURCE_ROW_ID;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>7 — Show one BP with three IDs</h3>
+<div class="query">SELECT H.BP_ID,H.BP_TYPE,H.BP_STATUS,N.NAME1,<br>I.ID_TYPE_CODE,I.ID_VALUE_CLEAN,I.VALIDATION_STATUS,I.IS_PRIMARY<br>FROM BARAKA_BP_PORTFOLIO.dbo.BP_HEADER H<br>JOIN BARAKA_BP_PORTFOLIO.dbo.BP_NAME N<br> ON N.BP_ID=H.BP_ID AND N.NAME_TYPE='TRADE'<br>JOIN BARAKA_BP_PORTFOLIO.dbo.BP_IDENTIFICATION I ON I.BP_ID=H.BP_ID<br>WHERE H.BP_ID=1<br>ORDER BY I.ID_TYPE_CODE;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>8 — Show reconciliation</h3>
+<div class="query">SELECT TOP (10) RUN_ID,RUN_AT,SOURCE_ROWS,STAGED_ROWS,CLEAN_ROWS,<br>BP_HEADERS,BP_IDENTIFICATIONS,DQ_EXCEPTIONS,REJECTED_ROWS<br>FROM BARAKA_BP_PORTFOLIO.dbo.RECON_REPORT<br>ORDER BY RUN_ID DESC;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>9 — Show AI/human approval structure</h3>
+<div class="query">SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES<br>WHERE TABLE_SCHEMA='dbo' AND TABLE_NAME IN<br>('AI_MAPPING_PROPOSAL','HUMAN_MAPPING_APPROVAL','MAPPING_DECISION')<br>ORDER BY TABLE_NAME;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>10 — Close with next phase</h3>
+<div class="speech">“The current project demonstrates the architecture and controlled pipeline. The next phase is to connect a real LLM for mapping proposals, create an expert answer key, measure accuracy and confidence calibration, add real SA ID check-digit and CIPC validation, and build a dashboard.”</div>
+</section>
+
+<section id="speech">
+<h2>Interview speech library</h2>
+<details class="qa" open><summary>Project introduction</summary><div class="speech">“I built a portfolio project called an AI-assisted S/4HANA Business Partner Migration Decision Copilot. The purpose is to show how an AI-assisted migration assistant can propose mappings, validate data and preserve human approval and audit evidence.”</div></details>
+<details class="qa"><summary>Source explanation</summary><div class="speech">“The source is BARAKA.dbo.SARS_EMPLOYER. It contains employer/PAYE data. It has a PAYE reference, status, trade name, ID number and company registration number. It is organization-oriented, but it is not automatically customer or vendor master data.”</div></details>
+<details class="qa"><summary>Privacy explanation</summary><div class="speech">“The portfolio database uses 1,000 synthetic rows and 10,000 masked rows. Actual PAYE references, ID numbers, company registrations and trade names were replaced with masked values. Source identifiers were hashed for source keys, but actual values were not copied.”</div></details>
+<details class="qa"><summary>Model explanation</summary><div class="speech">“I created a separate SAP-like Business Partner model: BP header, names, identification, roles, addresses, contacts and audit history. It is a portfolio model, not a claim that I copied live S/4HANA table structures.”</div></details>
+<details class="qa"><summary>Role explanation</summary><div class="speech">“An employer source record does not automatically become a customer or vendor. I created organization BPs and left customer/vendor role assignment to a governed human decision.”</div></details>
+<details class="qa"><summary>AI explanation</summary><div class="speech">“The AI proposal structure stores source column, target table, target column, confidence, reason and model. A human approves, rejects or corrects it. The project intentionally keeps AI proposals separate from approved mappings.”</div></details>
+<details class="qa"><summary>Data quality explanation</summary><div class="speech">“The pipeline trims values, normalizes identifiers, distinguishes synthetic/masked data, records validation status and creates data-quality exceptions. The current format checks are demonstration checks. The next phase is real SA ID check-digit validation and CIPC validation.”</div></details>
+<details class="qa"><summary>Reconciliation explanation</summary><div class="speech">“The reconciliation report records source rows, staged rows, clean rows, BP headers, identification records, exceptions and rejected rows. It provides a before-and-after control rather than relying only on the final BP count.”</div></details>
+<details class="qa"><summary>Why this adds value</summary><div class="speech">“This project combines SAP migration knowledge, SQL Server, Python, privacy-conscious masking, data quality, auditability, human approval and reconciliation. It demonstrates governance, not just AI generation.”</div></details>
+</section>
+
+<section id="architecture">
+<h2>Architecture and decisions</h2>
+<table><tr><th>Layer</th><th>Objects</th><th>Purpose</th></tr>
+<tr><td>Source</td><td>BARAKA.dbo.SARS_EMPLOYER</td><td>Employer/PAYE source.</td></tr>
+<tr><td>Portfolio database</td><td>BARAKA_BP_PORTFOLIO</td><td>Separate project database.</td></tr>
+<tr><td>Staging</td><td>STG_SARS_EMPLOYER</td><td>Synthetic/masked source rows.</td></tr>
+<tr><td>Clean</td><td>STG_SARS_EMPLOYER_CLEAN</td><td>Normalized values and validation status.</td></tr>
+<tr><td>BP core</td><td>BP_HEADER, BP_NAME, BP_IDENTIFICATION</td><td>SAP-like organization and identification model.</td></tr>
+<tr><td>Role</td><td>BP_ROLE</td><td>Customer/vendor role assignment, intentionally unresolved.</td></tr>
+<tr><td>ID types</td><td>BP_IDTYPE</td><td>PAYERFERENCE, IDNUMBER, COMPANYREGNO.</td></tr>
+<tr><td>AI</td><td>AI_MAPPING_PROPOSAL</td><td>AI suggestion, confidence, reason and model.</td></tr>
+<tr><td>Human</td><td>HUMAN_MAPPING_APPROVAL</td><td>Approve/reject/correct decision.</td></tr>
+<tr><td>Quality</td><td>DQ_EXCEPTION</td><td>Rule violations and exceptions.</td></tr>
+<tr><td>Reconciliation</td><td>RECON_REPORT</td><td>Source/stage/clean/BP counts.</td></tr></table>
+<h3>Data flow</h3>
+<ol class="steps"><li>Read BARAKA source.</li><li>Create 10,000 masked rows.</li><li>Create 1,000 synthetic rows.</li><li>Store raw staging values.</li><li>Trim and normalize values.</li><li>Record validation status.</li><li>Create organization BPs.</li><li>Create BP names.</li><li>Create three identification records per BP.</li><li>Leave customer/vendor role unassigned.</li><li>Run reconciliation and validation.</li><li>Store AI proposals separately.</li><li>Require human approval.</li></ol>
+</section>
+
+<section id="commands">
+<h2>Commands</h2>
+<h3>Full rebuild — drops and recreates portfolio database</h3>
+<div class="cmd">C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\SQLCMD.EXE -S localhost -E -b -W -i "C:\Users\Corne\Migration BPs S4HANA\SQL\000_execute_all.sql"<button class="copy" onclick="copy(this)">Copy</button></div>
+<div class="callout warning"><strong>Warning:</strong> This drops BARAKA_BP_PORTFOLIO. It does not drop BARAKA.</div>
+<h3>Reset project data only</h3>
+<div class="cmd">C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\SQLCMD.EXE -S localhost -E -b -W -i "C:\Users\Corne\Migration BPs S4HANA\SQL\011_truncate_all.sql"<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>Demo counts</h3>
+<div class="cmd">C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\SQLCMD.EXE -S localhost -E -b -W -i "C:\Users\Corne\Migration BPs S4HANA\SQL\012_demo_counts.sql"<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>Python syntax check</h3>
+<div class="cmd">cd "C:\Users\Corne\Migration BPs S4HANA"<br>python -m py_compile Python\*.py<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>Install Python package</h3>
+<div class="cmd">cd "C:\Users\Corne\Migration BPs S4HANA\Python"<br>python -m pip install -r requirements.txt<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>Run Python pipeline</h3>
+<div class="cmd">cd "C:\Users\Corne\Migration BPs S4HANA\Python"<br>python 008_run_pipeline.py<button class="copy" onclick="copy(this)">Copy</button></div>
+<div class="callout warning">Do not run the Python pipeline after a full rebuild unless you intend to duplicate rows. Run reset/rebuild first.</div>
+</section>
+
+<section id="queries">
+<h2>SSMS query reference</h2>
+<h3>ID type seed</h3>
+<div class="query">SELECT ID_TYPE_CODE,DESCRIPTION,VALIDATION_RULE<br>FROM BARAKA_BP_PORTFOLIO.dbo.BP_IDTYPE<br>ORDER BY ID_TYPE_CODE;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>BP headers</h3>
+<div class="query">SELECT TOP (20) BP_ID,BP_TYPE,BP_STATUS,SOURCE_SYSTEM,SOURCE_KEY<br>FROM BARAKA_BP_PORTFOLIO.dbo.BP_HEADER<br>ORDER BY BP_ID;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>Identification by type</h3>
+<div class="query">SELECT ID_TYPE_CODE,COUNT(*) AS ROW_COUNT<br>FROM BARAKA_BP_PORTFOLIO.dbo.BP_IDENTIFICATION<br>GROUP BY ID_TYPE_CODE<br>ORDER BY ID_TYPE_CODE;<button class="copy" onclick="copy(this)">Copy</button></div>
+<h3>Validation failures</h3>
+<div class="query">SELECT 'ORPHAN_BP_NAME' AS CHECK_NAME,COUNT(*) AS FAILURE_COUNT<br>FROM BARAKA_BP_PORTFOLIO.dbo.BP_NAME N<br>LEFT JOIN BARAKA_BP_PORTFOLIO.dbo.BP_HEADER H ON H.BP_ID=N.BP_ID<br>WHERE H.BP_ID IS NULL<br>UNION ALL<br>SELECT 'ORPHAN_BP_IDENTIFICATION',COUNT(*)<br>FROM BARAKA_BP_PORTFOLIO.dbo.BP_IDENTIFICATION I<br>LEFT JOIN BARAKA_BP_PORTFOLIO.dbo.BP_HEADER H ON H.BP_ID=I.BP_ID<br>WHERE H.BP_ID IS NULL;<button class="copy" onclick="copy(this)">Copy</button></div>
+</section>
+
+<section id="qa">
+<h2>Likely interview Q&A</h2>
+<details class="qa"><summary>What did you build?</summary><div>A portfolio AI-assisted S/4HANA Business Partner migration decision copilot using synthetic/masked SARS employer data.</div></details>
+<details class="qa"><summary>Why SARS_EMPLOYER?</summary><div>It has PAYE, ID, company registration and trade name fields suitable for organization BP identification.</div></details>
+<details class="qa"><summary>Is SARS_EMPLOYER customer/vendor data?</summary><div>No. It is employer/PAYE data. It can become customer or vendor only after business role determination.</div></details>
+<details class="qa"><summary>Why a separate database?</summary><div>To avoid modifying BARAKA and keep portfolio schemas, data and audit evidence separate.</div></details>
+<details class="qa"><summary>What is PAYERFERENCE?</summary><div>The requested custom BP ID type code.</div></details>
+<details class="qa"><summary>What is PAYEREFERENCE?</summary><div>The actual source column spelling.</div></details>
+<details class="qa"><summary>Why 10,000 masked rows?</summary><div>It demonstrates scale and source variety while avoiding actual sensitive identifiers.</div></details>
+<details class="qa"><summary>Why 1,000 synthetic rows?</summary><div>They provide safe development/demo records.</div></details>
+<details class="qa"><summary>Did you use actual sensitive values?</summary><div>Actual values were read locally to create masked hashes, but actual identifiers and names were not copied into the portfolio database.</div></details>
+<details class="qa"><summary>Did AI create BP records?</summary><div>No. The current project demonstrates the architecture. AI mapping proposals are stored separately; a human approval is required.</div></details>
+<details class="qa"><summary>What does AI do now?</summary><div>The current project contains mapping proposal and approval structure. Real LLM integration is the next phase.</div></details>
+<details class="qa"><summary>What is the answer-key evaluation?</summary><div>Map fields manually, create expert-approved target mappings, compare AI proposals and measure accuracy.</div></details>
+<details class="qa"><summary>What is the strongest result?</summary><div>11,000 BP headers, 33,000 identification records and zero basic validation failures.</div></details>
+<details class="qa"><summary>What would you improve?</summary><div>Real LLM integration, real SA ID/CIPC validation, duplicate detection, answer-key accuracy, dashboard and load-ready files.</div></details>
+<details class="qa"><summary>Is this live S/4HANA?</summary><div>No. It is a portfolio project with a SAP-like model.</div></details>
+<details class="qa"><summary>Why human approval?</summary><div>SAP migration mappings can affect financial, tax, compliance and master-data decisions.</div></details>
+<details class="qa"><summary>What is reconciliation?</summary><div>A count/control comparison across source, stage, clean and target layers.</div></details>
+</section>
+
+<section id="cv">
+<h2>CV and LinkedIn wording</h2>
+<h3>CV title</h3>
+<div class="callout">AI-Assisted S/4HANA Business Partner Migration Portfolio Project</div>
+<h3>CV bullet</h3>
+<div class="callout">Built a Python/SQL Server portfolio project using synthetic and masked SARS employer data. Created a separate SAP-like Business Partner database with organization headers, names, identification records, roles, audit history and reconciliation reports. Implemented masking, cleaning, format validation, human-approved mapping decisions and data-quality checks. Loaded 1,000 synthetic and 10,000 masked source records, creating 11,000 organization BPs and 33,000 identification records.</div>
+<h3>LinkedIn summary</h3>
+<div class="callout">Built an AI-assisted S/4HANA Business Partner migration portfolio project using Python, SQL Server, synthetic data and masked SARS employer data. The project demonstrates SAP-like BP modeling, data quality, privacy-conscious masking, human approval, audit evidence and reconciliation.</div>
+<h3>Do not claim</h3>
+<ul><li>“I built live S/4HANA.”</li><li>“I migrated 1.23 million real employer records.”</li><li>“AI automatically mapped SAP fields.”</li><li>“The project used real SA IDs.”</li><li>“Customer/vendor roles were assigned automatically.”</li></ul>
+</section>
+
+<section id="trouble">
+<h2>Troubleshooting</h2>
+<table><tr><th>Problem</th><th>Check</th><th>Recovery</th></tr>
+<tr><td>SQLCMD not found</td><td>Path exists</td><td>Use full SQLCMD.EXE path shown.</td></tr>
+<tr><td>Login failed</td><td>Windows authentication</td><td>Use -E and confirm Windows login.</td></tr>
+<tr><td>Database not found</td><td>BARAKA exists</td><td>Confirm local server/database name.</td></tr>
+<tr><td>Database in use</td><td>Connections open</td><td>Close query windows or set SINGLE_USER.</td></tr>
+<tr><td>Duplicate rows</td><td>Pipeline rerun</td><td>Run reset, then rebuild.</td></tr>
+<tr><td>Python pyodbc fails</td><td>ODBC driver</td><td>Install ODBC Driver 17 or update driver string.</td></tr>
+<tr><td>Document missing</td><td>python-docx</td><td>pip install python-docx.</td></tr></table>
+<h3>Recovery sequence</h3>
+<ol class="steps"><li>Stop the demo.</li><li>Confirm database access.</li><li>Run 011_truncate_all.sql if only clearing data.</li><li>Run 000_execute_all.sql for complete rebuild.</li><li>Run 012_demo_counts.sql.</li><li>Confirm expected counts.</li><li>Continue interview.</li></ol>
+</section>
+
+<section id="close">
+<h2>Final close</h2>
+<div class="speech">“The project shows the architecture and governance of an AI-assisted migration decision copilot. It is deliberately controlled: source data is protected, AI proposals are separate, human approval is required, and reconciliation provides evidence. The next phase is to connect a real LLM, evaluate mapping accuracy against an expert answer key, add production validation and build a dashboard.”</div>
+<h3>Final 30-second answer</h3>
+<div class="speech">“I built a portfolio S/4HANA Business Partner migration copilot using Python and SQL Server. It uses synthetic and masked SARS employer data, creates a SAP-like organization BP model, validates identification types, preserves audit evidence and requires human approval for mapping decisions. The project loaded 1,000 synthetic and 10,000 masked rows, creating 11,000 organization BPs and 33,000 identification records. The next phase is real LLM proposals and answer-key accuracy measurement.”</div>
+</section>
+<footer>AI-Assisted S/4HANA Business Partner Migration · Local interview showcase</footer>
+</main>
+</div>
+<button class="print" onclick="window.print()">Print / PDF</button>
+<script>
+function copy(btn){const el=btn.parentElement;let text=el.innerText.replace(/Copy$/,'').trim();navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1000);});}
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',q&&!s.innerText.toLowerCase().includes(q)));});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===('#'+e.target.id)));}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
